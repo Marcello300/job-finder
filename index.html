@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14110e" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Jobs">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<title>Jobs</title>
+<script>
+(function () {
+  var t = null; try { t = localStorage.getItem('mdj-theme'); } catch (e) {}
+  if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<style>
+:root {
+  --bg: #f2f2f7;
+  --card: #ffffff;
+  --label: #000000;
+  --secondary: rgba(60, 60, 67, 0.6);
+  --tertiary: rgba(60, 60, 67, 0.3);
+  --separator: rgba(60, 60, 67, 0.18);
+  --fill: rgba(118, 118, 128, 0.12);
+  --blue: #007aff;
+  --accent: #007aff;
+  --on-accent: #ffffff;
+  --green: #248a3d;
+  --orange: #c45c00;
+  --pink: #d70050;
+  --seg-on: #ffffff;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14110e; --card: #221d18; --label: #f7efe6;
+    --secondary: rgba(247, 230, 210, 0.62); --tertiary: rgba(247, 230, 210, 0.32);
+    --separator: rgba(120, 100, 80, 0.45); --fill: rgba(150, 120, 90, 0.22);
+    --blue: #ffb454; --accent: #ffa94d; --on-accent: #1f1306;
+    --green: #9ad86a; --orange: #ffc861; --pink: #ff8a7a; --seg-on: #4a3a2c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+    --bg: #14110e; --card: #221d18; --label: #f7efe6;
+    --secondary: rgba(247, 230, 210, 0.62); --tertiary: rgba(247, 230, 210, 0.32);
+    --separator: rgba(120, 100, 80, 0.45); --fill: rgba(150, 120, 90, 0.22);
+    --blue: #ffb454; --accent: #ffa94d; --on-accent: #1f1306;
+    --green: #9ad86a; --orange: #ffc861; --pink: #ff8a7a; --seg-on: #4a3a2c;
+    color-scheme: dark;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { background: var(--bg); padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { margin: 0; background: var(--bg); color: var(--label); font-family: var(--font); font-size: 17px; line-height: 1.35; -webkit-font-smoothing: antialiased; letter-spacing: -0.01em; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: var(--accent); text-decoration: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+
+.wrap { max-width: 640px; margin: 0 auto; padding-block: 12px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+header { padding: 8px 4px 14px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.theme { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--card); color: var(--accent); display: grid; place-items: center; margin-top: 4px; }
+.theme svg { width: 20px; height: 20px; }
+.theme .sun { display: none; }
+:root[data-dark="1"] .theme .sun { display: block; }
+:root[data-dark="1"] .theme .moon { display: none; }
+h1 { font-family: var(--font-display); font-size: 34px; font-weight: 700; letter-spacing: 0.01em; margin: 0; line-height: 1.15; }
+.sub { color: var(--secondary); font-size: 15px; margin-top: 2px; }
+
+.seg { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--fill); border-radius: 9px; padding: 2px; margin-bottom: 14px; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 10; }
+.seg button { font-size: 13px; font-weight: 500; padding: 7px 4px; border-radius: 7px; white-space: nowrap; }
+.seg button[aria-selected="true"] { background: var(--seg-on); font-weight: 600; box-shadow: 0 3px 8px rgba(0,0,0,.12), 0 1px 1px rgba(0,0,0,.04); }
+
+.filters { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px 14px; padding: 0 16px; }
+.filters::-webkit-scrollbar { display: none; }
+.filter { flex: none; font-size: 15px; padding: 6px 14px; border-radius: 999px; background: var(--card); color: var(--label); }
+.filter[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+
+.list { display: grid; gap: 12px; }
+.card { background: var(--card); border-radius: 14px; padding: 16px 16px 12px; min-width: 0; }
+.card h3 { font-size: 17px; font-weight: 600; margin: 0; line-height: 1.3; }
+.card .org { color: var(--secondary); font-size: 15px; margin-top: 2px; }
+.card .facts { font-size: 15px; color: var(--secondary); margin-top: 10px; }
+.card .facts .dot { color: var(--tertiary); }
+.card .facts .hi { color: var(--orange); }
+.card .facts .sw { color: var(--pink); }
+.card .payrow { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 10px; }
+.card .pay { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.card .ok { font-size: 13px; color: var(--green); font-weight: 500; white-space: nowrap; }
+.card .ok.warn { color: var(--orange); }
+.card .why { font-size: 15px; margin: 10px 0 0; color: var(--label); }
+.card .hours { font-size: 13px; color: var(--secondary); margin: 6px 0 0; }
+.card .ideas-btn { margin-top: 10px; font-size: 15px; color: var(--accent); font-weight: 500; }
+.card .ideas { margin-top: 8px; background: var(--fill); border-radius: 12px; padding: 12px 14px; }
+.card .ideas ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 15px; }
+.card .ideas .copy { margin-top: 10px; font-size: 14px; color: var(--accent); font-weight: 600; }
+.card .ideas .tip { font-size: 13px; color: var(--secondary); margin: 0 0 8px; }
+.card .bar { display: flex; align-items: center; gap: 4px; margin-top: 12px; padding-top: 10px; border-top: 0.5px solid var(--separator); }
+.card .view { background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 15px; padding: 8px 16px; border-radius: 999px; }
+.card .act { font-size: 15px; color: var(--accent); padding: 8px 10px; border-radius: 8px; }
+.card .act.on { color: var(--pink); font-weight: 600; }
+.card .act.done { color: var(--green); font-weight: 600; }
+.card .act.mute { color: var(--secondary); margin-left: auto; }
+.card .posted { font-size: 12px; color: var(--tertiary); margin-top: 6px; }
+
+.empty { background: var(--card); border-radius: 14px; padding: 28px 20px; text-align: center; color: var(--secondary); font-size: 15px; }
+
+.group-title { font-size: 13px; color: var(--secondary); text-transform: uppercase; letter-spacing: 0.02em; margin: 22px 16px 6px; }
+.group-title:first-child { margin-top: 4px; }
+.group { background: var(--card); border-radius: 12px; overflow: hidden; }
+.row { display: flex; align-items: center; gap: 12px; padding: 11px 16px; color: var(--label); position: relative; min-height: 44px; }
+.row + .row::before { content: ""; position: absolute; top: 0; left: 16px; right: 0; border-top: 0.5px solid var(--separator); }
+.row .txt { flex: 1; min-width: 0; }
+.row .t { font-size: 17px; }
+.row .d { font-size: 13px; color: var(--secondary); margin-top: 1px; }
+.row .t.open { color: var(--accent); font-size: 16px; }
+.row .t.more { color: var(--accent); font-size: 15px; }
+.row .chev { color: var(--tertiary); font-size: 20px; line-height: 1; flex: none; }
+.row .val { color: var(--secondary); font-size: 17px; font-variant-numeric: tabular-nums; flex: none; }
+.foot { font-size: 13px; color: var(--secondary); margin: 8px 16px 0; }
+.para { font-size: 15px; color: var(--secondary); margin: 0 16px 4px; }
+
+h2.sec { font-family: var(--font-display); font-size: 22px; font-weight: 700; margin: 22px 4px 10px; }
+h2.sec:first-child { margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Jobs</h1>
+      <div class="sub" id="updated">Loading…</div>
+    </div>
+    <button class="theme" id="theme" aria-label="Switch to dark mode">
+      <svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+    </button>
+  </header>
+
+  <div class="seg" role="tablist" aria-label="Sections">
+    <button role="tab" aria-selected="true" data-view="jobs">For You</button>
+    <button role="tab" aria-selected="false" data-view="mine">Saved</button>
+    <button role="tab" aria-selected="false" data-view="where">Places</button>
+    <button role="tab" aria-selected="false" data-view="social">Social Work</button>
+  </div>
+
+  <section id="view-jobs">
+    <div class="filters" role="group" aria-label="Filters">
+      <button class="filter" id="f-close" aria-pressed="false">Under 30 min</button>
+      <button class="filter" id="f-morning" aria-pressed="false">Mornings</button>
+      <button class="filter" id="f-ft" aria-pressed="false">Full time</button>
+      <button class="filter" id="f-social" aria-pressed="false">Social work</button>
+      <button class="filter" id="f-barista" aria-pressed="false">Barista</button>
+    </div>
+    <div class="list" id="jobs"></div>
+    <div class="group-title">How jobs are picked</div>
+    <div class="group" id="paytable"></div>
+    <p class="foot">Desk, office and barista jobs, all open to someone without a degree. The longer the drive, the more a job has to pay.</p>
+  </section>
+
+  <section id="view-mine" hidden><div class="list" id="mine"></div></section>
+  <section id="view-where" hidden></section>
+  <section id="view-social" hidden></section>
+</div>
+
+<script type="application/json" id="ref">{"jobBoards": [{"name": "Indeed", "url": "https://www.indeed.com/jobs?q=receptionist+OR+%22front+desk%22+OR+%22office+assistant%22+OR+%22administrative+assistant%22&l=Yorkville%2C+IL&radius=35", "tip": "Open this saved search, set the pay filter to $16.50 or more, and turn on a daily email alert."}, {"name": "LinkedIn Jobs", "url": "https://www.linkedin.com/jobs/search/?keywords=receptionist&location=Yorkville%2C%20Illinois&distance=35", "tip": "Try receptionist, office assistant and patient registration as separate searches, and save each one as an alert."}, {"name": "Illinois JobLink (state job board)", "url": "https://illinoisjoblink.illinois.gov", "tip": "Make a free account and search by keyword near you; local hospitals, counties and the State of Illinois all post here."}, {"name": "GovernmentJobs.com", "url": "https://www.governmentjobs.com/jobs?keyword=office%20assistant&location=Yorkville%2C%20IL", "tip": "Shows city, county and state office jobs with the pay listed; skip the police and public works results."}, {"name": "Grundy/Kendall HR Consortium school jobs (AppliTrack)", "url": "https://www.applitrack.com/roe24/onlineapp/", "tip": "One application covers several nearby districts, including Yorkville and Plano; look under Secretarial/Clerical for school-hours office jobs."}, {"name": "DeKalb County school jobs (AppliTrack)", "url": "https://www.applitrack.com/dekalb/onlineapp/default.aspx", "tip": "The shared job board for DeKalb County schools, including nearby districts; check the Secretarial/Clerical category every week."}, {"name": "Illinois Education Job Bank", "url": "https://www.illinoiseducationjobbank.org", "tip": "Statewide school job board; filter for secretary or office jobs in Kendall, DeKalb and LaSalle counties."}, {"name": "Idealist (nonprofit and social services jobs)", "url": "https://www.idealist.org/en/jobs?q=administrative%20assistant", "tip": "Good for your social work goal; search for office or administrative jobs near Aurora, DeKalb or Yorkville at nonprofits."}, {"name": "K12JobSpot", "url": "https://www.k12jobspot.com", "tip": "Another school job site that lists local district openings; search your town and pick support staff or clerical jobs."}], "employers": [{"name": "Northwestern Medicine Valley West Hospital", "town": "Sandwich", "category": "healthcare", "whyGood": "This hospital is right in town and posts full-time day jobs, including office and registration roles, on the Northwestern Medicine site.", "careersUrl": "https://jobs.nm.org/location/sandwich-jobs/27763/6252001-4896861-4910543/4"}, {"name": "Sandwich CUSD 430 (school district)", "town": "Sandwich", "category": "education", "whyGood": "School office jobs run on school-day hours, close to 7 to 3, and the district is minutes from home.", "careersUrl": "https://www.applitrack.com/dekalb/onlineapp/default.aspx?AppliTrackPostingSearch=location:%22Sandwich+School+District+430%22"}, {"name": "Somonauk CUSD 432 (school district)", "town": "Somonauk", "category": "education", "whyGood": "The district has recently posted Office Professional jobs, which are school secretary roles, plus a school social worker opening, all on school-day hours.", "careersUrl": "https://somonauk.net/page/employment"}, {"name": "Grundy/Kendall HR Consortium school jobs (Yorkville CUSD 115, Plano CUSD 88 and other area districts)", "town": "Yorkville / Plano", "category": "education", "whyGood": "One shared job board lists school office and clerical openings for several nearby districts, including Yorkville and Plano.", "careersUrl": "https://www.applitrack.com/roe24/onlineapp/"}, {"name": "Kendall County Government", "town": "Yorkville", "category": "government", "whyGood": "County offices work weekday daytime hours, and the county posts office assistant and clerk jobs with benefits.", "careersUrl": "https://www.kendallcountyil.gov/employment/"}, {"name": "Kendall County Health and Human Services", "town": "Yorkville", "category": "social services", "whyGood": "This is a human-services department, so it fits her social work goal, and it hires office and support staff for weekday daytime hours.", "careersUrl": "https://www.kendallhealth.org/employment/"}, {"name": "United City of Yorkville", "town": "Yorkville", "category": "government", "whyGood": "City Hall has posted desk roles such as Utility Billing Clerk at about $20 an hour, with weekday office hours.", "careersUrl": "https://www.yorkville.il.us/290/Employment"}, {"name": "Waubonsee Community College", "town": "Sugar Grove", "category": "education", "whyGood": "The college hires full-time office and student-services staff for daytime campus hours, with strong benefits.", "careersUrl": "https://www.waubonsee.edu/employment"}, {"name": "Village of Oswego", "town": "Oswego", "category": "government", "whyGood": "The village posts office jobs such as Utility Billing Coordinator, with full benefits and an IMRF pension.", "careersUrl": "https://www.oswegoil.org/government/departments/administration/human-resources"}, {"name": "Oswego CUSD 308 (school district)", "town": "Oswego", "category": "education", "whyGood": "This large district regularly hires school secretaries and office assistants who work school-day hours.", "careersUrl": "https://applitrack.com/d308/onlineapp/default.aspx"}, {"name": "Rush Copley Medical Center", "town": "Aurora", "category": "healthcare", "whyGood": "This large hospital hires for patient registration, scheduling and front desk jobs, and you can filter by schedule to find day shifts.", "careersUrl": "https://www.rush.edu/rush-careers"}, {"name": "Duly Health and Care", "town": "Aurora", "category": "healthcare", "whyGood": "Duly has posted a full-time Medical Receptionist job at its Aurora office, Monday to Friday, 8:00 to 4:30.", "careersUrl": "https://www.dulyhealthandcare.com/careers"}, {"name": "Athletico Physical Therapy", "town": "Aurora", "category": "healthcare", "whyGood": "Athletico hires Front Office Coordinators to greet and schedule patients, and a high school diploma is often enough.", "careersUrl": "https://careers-athletico.icims.com"}, {"name": "Old Second Bank", "town": "Aurora", "category": "professional office", "whyGood": "This local bank hires tellers, universal bankers and customer support reps, and one posting paid $20.50 to $27 an hour.", "careersUrl": "https://www.oldsecond.com/resources-services/careers"}, {"name": "Northwestern Medicine (Kishwaukee Hospital and DeKalb clinics)", "town": "DeKalb", "category": "healthcare", "whyGood": "Northwestern Medicine posts many front desk, registration and scheduling jobs across the DeKalb area on one site.", "careersUrl": "https://jobs.nm.org/"}, {"name": "Northern Illinois University", "town": "DeKalb", "category": "education", "whyGood": "The university has steady civil-service office jobs, such as Office Support Specialist, with state benefits and daytime hours.", "careersUrl": "https://www.niu.edu/employment/"}, {"name": "City of DeKalb", "town": "DeKalb", "category": "government", "whyGood": "City Hall posts office openings online and works weekday daytime hours.", "careersUrl": "https://cityofdekalb.com/254/Employment"}, {"name": "DeKalb CUSD 428 (school district)", "town": "DeKalb", "category": "education", "whyGood": "This large district has many school buildings, which means frequent openings for school-day office jobs.", "careersUrl": "https://www.applitrack.com/dekalbdist428/onlineapp/JobPostings/view.asp?embed=1"}, {"name": "Family Service Agency of DeKalb County", "town": "DeKalb", "category": "social services", "whyGood": "This social services nonprofit offers counseling, senior and youth programs, and keeps weekday daytime hours, 8:30 to 5.", "careersUrl": "https://fsadekalbcounty.org/employment/"}, {"name": "Safe Passage", "town": "DeKalb", "category": "social services", "whyGood": "This is DeKalb County's domestic violence and sexual assault crisis center, a direct path into social work.", "careersUrl": "https://safepassagedv.org/careers/"}, {"name": "City of Aurora", "town": "Aurora", "category": "government", "whyGood": "Aurora is a big city government with many departments that hire clerks and office assistants.", "careersUrl": "https://www.auroragov.org/jobs"}, {"name": "Aurora University", "town": "Aurora", "category": "education", "whyGood": "The university posts administrative assistant and advising jobs, and it has a respected social work school.", "careersUrl": "https://aurora.edu/hr/staff-admin-opportunities.html"}, {"name": "Mutual Ground", "town": "Aurora", "category": "social services", "whyGood": "This domestic and sexual violence agency is a social work employer, and its jobs may qualify for student loan forgiveness.", "careersUrl": "https://www.mutualground.org/careers"}, {"name": "Hesed House", "town": "Aurora", "category": "social services", "whyGood": "This large homeless shelter and resource center hires case management and support staff, a hands-on start in human services.", "careersUrl": "https://www.hesedhouse.org/careers/"}, {"name": "DeKalb County Government", "town": "Sycamore", "category": "government", "whyGood": "The county has about 400 full-time employees and posts clerk and secretary jobs, such as Administrative Clerk and Public Health Secretary.", "careersUrl": "https://dekalbcounty.org/job-opportunities/"}, {"name": "Opportunity House", "town": "Sycamore", "category": "social services", "whyGood": "This nonprofit serves adults with developmental disabilities and hires case managers and other human-services staff.", "careersUrl": "https://www.ohinc.org/careers/"}, {"name": "Kishwaukee College", "town": "Malta", "category": "education", "whyGood": "This community college hires office staff for daytime campus hours, with health and retirement benefits.", "careersUrl": "https://www.kish.edu/about/employment"}, {"name": "OSF HealthCare Saint Elizabeth Medical Center", "town": "Ottawa", "category": "healthcare", "whyGood": "This 97-bed hospital and its clinics hire registration and office staff, and one recent posting paid $17.85 to $21 an hour.", "careersUrl": "https://www.osfcareers.org"}, {"name": "LaSalle County Government", "town": "Ottawa", "category": "government", "whyGood": "The county posts clerical jobs such as Counter Clerk and Probation Secretary, with full county benefits.", "careersUrl": "https://lasallecountyil.gov/199/Human-Resources"}, {"name": "Morris Hospital and Healthcare Centers", "town": "Morris", "category": "healthcare", "whyGood": "The hospital hires Patient Access Representatives and clinic office staff, with immediate 100% vesting in its retirement plan.", "careersUrl": "https://www.morrishospital.org/careers/"}, {"name": "Endeavor Health (Edward Hospital)", "town": "Naperville", "category": "healthcare", "whyGood": "This large health system has posted guest services desk jobs at about $18 to $27 an hour, but the drive is at her 45-minute limit.", "careersUrl": "https://endeavorhealth.org/careers"}, {"name": "Illinois Valley Community College", "town": "Oglesby", "category": "education", "whyGood": "The college posts support staff jobs, including at its Ottawa Center, but the main campus is a long drive and would need pay above $20 an hour.", "careersUrl": "https://www.applitrack.com/ivcc/OnlineApp/JobPostings/view.asp?embed=1"}], "paths": {"roles": [{"title": "Front Desk / Receptionist at a Human Services Agency", "plainDescription": "The first friendly face and voice at a counseling center, shelter office, senior agency or nonprofit. She would greet visitors, answer and route calls, check people in, schedule appointments and handle mail and filing. This is the easiest way into social work for someone with receptionist experience. These offices are usually open Monday to Friday during daytime business hours, for example Hesed House's admin office runs 9-5 and its resource center opens at 8:30.", "needsDegree": false, "typicalPay": "About $17-$19/hr locally. A comparable county health front-office role (DeKalb County Public Health Secretary) started at $17.52/hr. Not verified for every agency, so check each posting.", "searchTerm": "receptionist human services OR nonprofit OR \"social services\" near Yorkville, IL"}, {"title": "Public Health Secretary / Clinic Registration Clerk (County Health Department)", "plainDescription": "Desk work at a county health department. She would register clients, schedule appointments, answer and direct calls, enter data, file records and check insurance. DeKalb County Health Department's posting asked for a high school diploma plus two years of secretarial or related experience. It was full-time, 37.5 hrs/week, Monday-Friday day shift, with occasional early evenings. That posting also required bilingual English/Spanish, which is not true of every one.", "needsDegree": false, "typicalPay": "$17.52-$18/hr starting (DeKalb County Health Dept posting, 2025)", "searchTerm": "\"public health secretary\" OR \"health department\" clerk DeKalb OR Kendall OR LaSalle county IL"}, {"title": "Office Associate - Illinois Dept. of Human Services (IDHS) Family Community Resource Center", "plainDescription": "State government front-desk job at the local benefits office (SNAP, Medicaid, cash assistance). She would greet visitors and handle phones, mail and paperwork. Postings ask for about two years of office experience and sometimes 45 wpm typing or conversational Spanish. Similar state Office Associate postings at DCFS list a high school education requirement and Monday-Friday 8:30-5 hours. The nearest FCRCs are in North Aurora and Ottawa. State jobs come with strong benefits and can lead to promotion into caseworker roles.", "needsDegree": false, "typicalPay": "Roughly $3,850-$5,400/month (about $22-$31/hr) in recent state Office Associate postings. Amounts vary by posting.", "searchTerm": "\"Office Associate\" Department of Human Services (search on work.illinois.gov or IllinoisJobLink, filter North Aurora / Ottawa / Aurora)"}, {"title": "Program / Community Action Administrative Assistant", "plainDescription": "Office support for a program that helps families with utility bills (LIHEAP), housing, jobs and transportation. She would do data entry, client paperwork, phones and scheduling. Kendall County Health Department in Yorkville has posted a Community Action Services Administrative Assistant role. That one was part-time (24 hrs/week) and in person. Watch for full-time versions.", "needsDegree": false, "typicalPay": "About $21/hr ($26,208/yr for 24 hrs/week in the Kendall County listing)", "searchTerm": "\"administrative assistant\" \"community action\" OR nonprofit OR \"human services\" Yorkville OR Aurora IL"}, {"title": "Intake / Scheduling Coordinator (Behavioral Health, Counseling or Senior Services)", "plainDescription": "Answers calls from people asking for help. She would collect their basic information, check eligibility, book first appointments and keep client files up to date. It is a desk job that sits close to the casework side, so it is a good stepping stone. Look for it at places like Northwestern Medicine Ben Gordon Center (DeKalb), Family Service Agency (DeKalb), Senior Services Associates (Aurora/Yorkville) and Catholic Charities, which has posted intake roles for older adults.", "needsDegree": false, "typicalPay": "Not confirmed locally. Expect it to fall near the $17.50-$22/hr range seen for similar local admin and support roles. Check each posting.", "searchTerm": "\"intake coordinator\" OR \"intake specialist\" OR \"scheduling coordinator\" behavioral health OR counseling OR senior services DeKalb OR Aurora IL"}, {"title": "Case Aide / Case Assistant", "plainDescription": "Supports the care coordinators or case managers from a desk. She would take client calls, gather background information, prepare forms, keep files, enter notes, help people fill out Medicaid/SNAP applications and route paperwork. Senior Services Associates' Case Aide posting was full-time, Monday-Friday 8:00am-4:00pm, which is close to her ideal hours. That posting did require a bachelor's degree. Some agencies accept experience instead, so read each listing.", "needsDegree": true, "typicalPay": "From $16.00/hr at Senior Services Associates (Elgin, posting closed Jan 2025). Pay rises with experience and bilingual skills, which may fall below her minimum, so confirm pay first.", "searchTerm": "\"case aide\" OR \"case assistant\" OR \"program assistant\" social services Aurora OR Yorkville OR DeKalb IL"}, {"title": "Family Support Specialist", "plainDescription": "Works with families in a support program and does a mix of client contact and paperwork. Family Service Agency of DeKalb County lists this role. Requirements were not shown on the careers page, so check the job description PDF there. It is a good 'next step' role once she has some agency experience.", "needsDegree": false, "typicalPay": "$21/hr (Family Service Agency of DeKalb County careers page)", "searchTerm": "\"family support specialist\" DeKalb IL"}, {"title": "Next step: Residential Case Manager / Care Coordinator", "plainDescription": "These are the case-management jobs she could grow into after a year or two at an agency front desk. She would help clients plan services, connect them to resources and keep case notes. Safe Passage (DeKalb) asks for a bachelor's degree in human services 'or equivalent training and experience.' Senior Services Associates Care Coordinators generally need a bachelor's. They are listed here so she knows where the path leads, not as first jobs.", "needsDegree": true, "typicalPay": "$22/hr (Safe Passage Residential Case Manager); $22-$25/hr (Senior Services Associates Care Coordinator, Aurora & Yorkville)", "searchTerm": "\"case manager\" OR \"care coordinator\" human services Aurora OR DeKalb OR Yorkville IL"}], "agencies": [{"name": "Open Door Rehabilitation Center", "town": "Sandwich", "whatTheyDo": "Day, employment and residential services for adults with intellectual and developmental disabilities. Most postings are direct-support roles; also watch for office roles.", "careersUrl": "https://illinoisjoblink.illinois.gov/jobs/13598944"}, {"name": "Kendall County Health Department (incl. Community Action Services)", "town": "Yorkville", "whatTheyDo": "County public health, behavioral health and Community Action Services (LIHEAP utility help, housing, employment). Over 50 staff, at 811 W. John St, Yorkville. Has posted administrative assistant roles.", "careersUrl": "https://www.kendallhealth.org/employment"}, {"name": "Senior Services Associates, Inc.", "town": "Yorkville / Aurora", "whatTheyDo": "Nonprofit for seniors: care coordination, caregiver support, senior companions. Offices at 908 Game Farm Rd, Yorkville and 2111 Plum St, Aurora (Aurora is about 35 min). Recently hiring Care Coordinators ($22-25/hr) for Aurora and Yorkville.", "careersUrl": "https://seniorservicesassoc.org/careers/"}, {"name": "Kendall County Community Food Pantry", "town": "Yorkville", "whatTheyDo": "Food pantry at 208 Beaver St serving about 500 families a week from Kendall, DeKalb and LaSalle counties. No paid postings found, but a strong place to volunteer and network. Phone 630-553-0473.", "careersUrl": "https://www.kccfoodpantry.org/"}, {"name": "Northwestern Medicine Ben Gordon Center", "town": "DeKalb", "whatTheyDo": "Community mental health and behavioral health center at 12 Health Services Dr. Jobs are posted on Northwestern Medicine's site; filter for DeKalb / Ben Gordon Center. Note: employees must have an IL driver's license, auto insurance and an annual driving abstract.", "careersUrl": "https://jobs.nm.org/location/dekalb-jobs/27763/6252001-4896861-4889553/4"}, {"name": "DeKalb County Health Department", "town": "DeKalb", "whatTheyDo": "County public health at 2550 N Annie Glidden Rd. Has hired Public Health Secretaries (front desk, scheduling, registration, $17.52+/hr, Mon-Fri days). Apply through the county job page / WorkBright portal; email DCHDemployment@dekalbcounty.org.", "careersUrl": "https://dekalbcounty.org/job-opportunities/"}, {"name": "Family Service Agency of DeKalb County", "town": "DeKalb", "whatTheyDo": "Umbrella agency covering Youth Mentoring, Children's Advocacy Center, Center for Counseling and Senior Services. Current openings include Family Support Specialist ($21/hr). Many youth roles are evening shifts, so check hours.", "careersUrl": "https://fsadekalbcounty.org/employment/"}, {"name": "Safe Passage", "town": "DeKalb", "whatTheyDo": "DeKalb County's domestic violence and sexual assault crisis center, about 55 staff. Current roles are counselors and a Residential Case Manager ($22/hr). Apply by emailing a resume to the address on the careers page.", "careersUrl": "https://safepassagedv.org/careers/"}, {"name": "Opportunity House, Inc.", "town": "Sycamore", "whatTheyDo": "Services for adults with developmental disabilities at 357 N. California St, Sycamore, phone (815) 895-5108. Roles include Case Manager/QIDP, Employment Specialist and coordinators. Its own apply page (ohinc.org/work-for-oh.html) returned 'not found' when checked, so use Indeed or call.", "careersUrl": "https://www.indeed.com/cmp/Opportunity-House"}, {"name": "LaSalle County Health Department", "town": "Ottawa", "whatTheyDo": "County public health on Etna Road, Ottawa. Hours are generally Mon-Fri 8am-4:30pm. Openings are posted on the LaSalle County employment page; apply through county HR at 707 E Etna Rd.", "careersUrl": "https://lasallecountyil.gov/615"}, {"name": "Illinois Dept. of Human Services - Family Community Resource Centers (North Aurora & Ottawa)", "town": "North Aurora / Ottawa", "whatTheyDo": "State benefits offices for SNAP, Medicaid and cash assistance, at 1 Smoke Tree Plaza, North Aurora and 1560 First Ave, Ottawa (Ottawa office hours 8:30-5). They hire Office Associates (front desk) and Caseworkers. Search the state job sites by title and town.", "careersUrl": "https://work.illinois.gov"}, {"name": "Hesed House", "town": "Aurora", "whatTheyDo": "Aurora's largest homeless shelter and resource center (counseling, employment and housing help), at 659/680 S River St. Admin offices are open Mon-Fri 9-5. Openings are posted on Indeed via the careers page.", "careersUrl": "https://www.hesedhouse.org/careers/"}, {"name": "Mutual Ground", "town": "Aurora", "whatTheyDo": "Domestic violence, sexual assault and substance abuse services. Has posted Community Engagement Advocate, Prevention Educator and counselor roles.", "careersUrl": "https://www.mutualground.org/careers"}, {"name": "Association for Individual Development (AID)", "town": "Aurora", "whatTheyDo": "Large nonprofit (600-700 staff) serving people with developmental, physical or mental health challenges: housing, mental health, victim services, job training. Many roles, including case managers. The careers URL comes from search results; it did not load in my check.", "careersUrl": "https://aidcares.org/careers"}, {"name": "Catholic Charities, Diocese of Joliet", "town": "Crest Hill / Joliet", "whatTheyDo": "Serves Will, Grundy, Kendall, DuPage and other counties. Has posted intake and options counseling for older adults and people with disabilities (Crest Hill), plus homeless services case work (HS diploma required, bachelor's preferred). Near the 1-hour limit, so it only makes sense at $20+/hr.", "careersUrl": "https://recruiting.paylocity.com/recruiting/jobs/All/42e3c9e3-0663-43c4-95e8-c7cc90b8f932/Catholic-Charities-Diocese-of-Joliet"}, {"name": "Easterseals Joliet Region", "town": "Joliet", "whatTheyDo": "Disability and pediatric therapy services with flexible full- and part-time schedules. Near the 1-hour limit, so it only makes sense at $20+/hr.", "careersUrl": "https://easterseals.applicantstack.com/x/openings"}], "tips": ["Start at the front desk. Receptionist, secretary, Office Associate and intake jobs at these agencies need no social work degree, and they put her inside the field where she can learn the programs and get promoted. State and county jobs (IDHS Office Associate, health department secretary) usually run Monday-Friday daytime and come with good benefits.", "Volunteer a few hours a month at the Kendall County Community Food Pantry (Yorkville), Senior Services Associates (Yorkville friendly-visiting and phone-call volunteers) or Hesed House. Put it on her resume as human services experience, and use it to get to know the staff who make hiring decisions.", "Look for 'or equivalent experience' in job ads. Case aide and case manager roles often say 'bachelor's degree or equivalent training and experience' (Safe Passage, for example). After 1-2 years in an agency office, she can apply to these $21-$25/hr roles even without the degree.", "Spanish is a big plus. Many local postings require or prefer bilingual English/Spanish and pay more for it (Family Service Agency adds $0.50/hr). Even basic conversational Spanish makes her more competitive.", "Check the hours before applying. Many shelter and youth jobs are evenings or overnights, and direct-support jobs are hands-on care rather than desk work. Filter for 'Monday-Friday', 'day shift' or '8-4', and skip anything listed as DSP, overnight or shelter staff if she wants a morning desk job.", "Have a driver's license and proof of auto insurance ready. Several agencies (Ben Gordon Center, Safe Passage) require them even for office staff, and some ask for a yearly driving record check."]}}</script>
+<script>
+(function () {
+  var REF = JSON.parse(document.getElementById('ref').textContent || '{}');
+  var TIERS = [
+    { max: 20, min: 16.5, label: 'Up to 20 minutes' },
+    { max: 35, min: 17.5, label: '21 to 35 minutes' },
+    { max: 45, min: 18.5, label: '36 to 45 minutes' },
+    { max: 60, min: 20, label: '46 to 60 minutes' }
+  ];
+  function minFor(m) { for (var i = 0; i < TIERS.length; i++) if (m <= TIERS[i].max) return TIERS[i].min; return 99; }
+
+  var state = { jobs: [], view: 'jobs', filters: { close: false, morning: false, social: false, ft: false, barista: false }, local: {}, loaded: false, showHidden: false };
+  try { state.local = JSON.parse(localStorage.getItem('mdj-status') || '{}'); } catch (e) {}
+  try { var v = localStorage.getItem('mdj-view'); if (v) state.view = v; } catch (e) {}
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function safeUrl(u) { return (typeof u === 'string' && u.indexOf('https://') === 0) ? u : null; }
+  function link(cls, text, url) { var a = el('a', cls, text); a.href = url; a.target = '_blank'; a.rel = 'noopener'; return a; }
+
+  TIERS.forEach(function (t) {
+    var r = el('div', 'row'); var x = el('div', 'txt'); x.append(el('div', 't', t.label));
+    r.append(x, el('div', 'val', '$' + t.min.toFixed(2) + '+')); $('paytable').append(r);
+  });
+
+  function isMorning(h) {
+    if (!h) return false; var s = String(h).toLowerCase();
+    if (/(^|\D)(5|6|7|8)(:\d\d)?\s*(am|a\.m)/.test(s)) return true;
+    return /morning|first shift|1st shift|7-3|7 - 3|8-4|8 - 4|7:00|7:30|8:00/.test(s);
+  }
+  function statusOf(j) { return state.local[j.id] || j.status || 'new'; }
+  function score(j) {
+    var s = 100 - (j.driveMinutes || 60);
+    if (isMorning(j.hours)) s += 25; if (j.socialWork) s += 15; if (j.fullTime) s += 10;
+    if (j.payLow && j.payLow >= minFor(j.driveMinutes) + 1) s += 8; return s;
+  }
+  function shortPay(j) {
+    var p = j.pay || '';
+    var m = p.match(/about \$[\d.,]+\/hr/i); if (m) return m[0].replace(/^about /i, '~');
+    if (!p || /not listed/i.test(p)) return 'Pay not listed';
+    return p.replace(/\s*plus.*$/i, '').replace(/\s*\(.*\)\s*/, '');
+  }
+
+  function letterIdeas(j) {
+    if (Array.isArray(j.letterIdeas) && j.letterIdeas.length) return j.letterIdeas;
+    var emp = j.employer || 'this employer', t = (j.title || 'this job').replace(/\s*-\s*Store #.*$/, '');
+    var text = (emp + ' ' + t).toLowerCase(), out = [];
+    out.push('Open by naming the job (' + t + ') and one thing you like about ' + emp + ', like who they serve or how they treat customers.');
+    if (j.barista) {
+      out.push('Give one quick example of keeping the line moving and customers happy during a rush.');
+      out.push('If you have trained new hires or run a shift, say so. Leading a team is exactly what this role needs.');
+      out.push('Mention handling cash and balancing the register at the end of a shift.');
+    } else if (j.socialWork) {
+      out.push('Share in a sentence or two why you want to work in social services and help people in this community.');
+      out.push('Explain that you stay calm and kind with people who are stressed or upset, and give a real example.');
+      out.push('Mention that you keep private information private and follow procedures carefully.');
+    } else if (/school|district|college|university|education/.test(text)) {
+      out.push('Say you are organized and dependable, the person teachers, staff and families can count on.');
+      out.push('Mention being comfortable greeting visitors, answering phones and handling several things at once.');
+      out.push('Point out that the school-day schedule fits you well, so you can commit long term.');
+    } else if (/health|medical|hospital|clinic|veterinary|medicine|patient/.test(text)) {
+      out.push('Talk about making people feel welcome, even when they arrive worried or in a hurry.');
+      out.push('Mention accuracy with details like names, dates and payments. Small mistakes matter here.');
+      out.push('Say you are quick to learn new computer systems for scheduling and check-in.');
+    } else {
+      out.push('Give one example of great customer service you are proud of.');
+      out.push('Mention handling money or payments accurately and keeping things organized.');
+      out.push('Say you learn new computer programs quickly and like having a clear routine.');
+    }
+    if (isMorning(j.hours)) out.push('Say the early schedule works perfectly for you, and that you are reliable and on time.');
+    out.push('Close by thanking them, saying you would love to interview, and that you can start soon.');
+    return out;
+  }
+
+  function card(j) {
+    var st = statusOf(j);
+    var c = el('article', 'card');
+    c.append(el('h3', null, j.title || 'Job opening'));
+    c.append(el('div', 'org', j.employer || ''));
+
+    var f = el('div', 'facts');
+    if (j.town) f.append(el('span', null, j.town));
+    if (j.driveMinutes != null) f.append(el('span', null, Math.round(j.driveMinutes) + ' min'));
+    if (j.fullTime) f.append(el('span', null, 'Full time'));
+    if (isMorning(j.hours)) f.append(el('span', 'hi', 'Mornings'));
+    if (j.socialWork) f.append(el('span', 'sw', 'Social work'));
+    if (j.barista) f.append(el('span', null, 'Barista'));
+    Array.from(f.children).slice(1).forEach(function (s) { f.insertBefore(el('span', 'dot', ' · '), s); });
+    c.append(f);
+
+    var pr = el('div', 'payrow'); pr.append(el('div', 'pay', shortPay(j)));
+    var need = minFor(j.driveMinutes || 0);
+    if (j.payLow) pr.append(el('div', j.payLow >= need ? 'ok' : 'ok warn', j.payLow >= need ? 'Worth the drive' : 'Low for the drive'));
+    c.append(pr);
+
+    if (j.why) c.append(el('p', 'why', j.why));
+    if (j.hours && !/not listed/i.test(j.hours)) c.append(el('p', 'hours', j.hours));
+
+    var ib = el('button', 'ideas-btn', 'Cover letter ideas');
+    var box = null;
+    ib.onclick = function () {
+      if (box) { box.remove(); box = null; ib.textContent = 'Cover letter ideas'; return; }
+      var ideas = letterIdeas(j);
+      box = el('div', 'ideas');
+      box.append(el('p', 'tip', 'Pick two or three of these and put them in your own words.'));
+      var ul = el('ul'); ideas.forEach(function (s) { ul.append(el('li', null, s)); }); box.append(ul);
+      var cp = el('button', 'copy', 'Copy ideas');
+      cp.onclick = function () {
+        var txt = t0() + String.fromCharCode(10) + '- ' + ideas.join(String.fromCharCode(10) + '- ');
+        function done() { cp.textContent = 'Copied'; setTimeout(function () { cp.textContent = 'Copy ideas'; }, 1500); }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function () {});
+      };
+      function t0() { return 'Cover letter ideas: ' + (j.title || '') + ' at ' + (j.employer || ''); }
+      box.append(cp);
+      ib.after(box); ib.textContent = 'Hide ideas';
+    };
+    c.append(ib);
+
+    var bar = el('div', 'bar'); var u = safeUrl(j.url);
+    if (u) bar.append(link('view', 'View Job', u));
+    var save = el('button', 'act' + (st === 'saved' ? ' on' : ''), st === 'saved' ? 'Saved' : 'Save');
+    save.onclick = function () { setStatus(j, st === 'saved' ? 'new' : 'saved'); };
+    var ap = el('button', 'act' + (st === 'applied' ? ' done' : ''), st === 'applied' ? '✓ Applied' : 'Applied');
+    ap.onclick = function () { setStatus(j, st === 'applied' ? 'saved' : 'applied'); };
+    bar.append(save, ap);
+    var hide = el('button', 'act mute', st === 'hidden' ? 'Restore' : 'Hide');
+    hide.onclick = function () { setStatus(j, st === 'hidden' ? 'new' : 'hidden'); };
+    bar.append(hide);
+    c.append(bar);
+    return c;
+  }
+
+  function render() {
+    var f = state.filters;
+    var visible = state.jobs.filter(function (j) { var s = statusOf(j); return s !== 'hidden' && s !== 'applied'; });
+    var shown = visible.filter(function (j) {
+      return (!f.close || (j.driveMinutes || 99) <= 30) && (!f.morning || isMorning(j.hours)) && (!f.social || j.socialWork) && (!f.ft || j.fullTime) && (!f.barista || j.barista);
+    }).sort(function (a, b) { return score(b) - score(a); });
+
+    var list = $('jobs'); list.replaceChildren();
+    if (!state.loaded) list.append(el('div', 'empty', 'Loading jobs…'));
+    else if (!state.jobs.length) list.append(el('div', 'empty', 'No jobs yet. New ones are added every morning.'));
+    else if (!shown.length) list.append(el('div', 'empty', 'No jobs match. Try turning off a filter.'));
+    else shown.forEach(function (j) { list.append(card(j)); });
+
+    var ml = $('mine'); ml.replaceChildren();
+    var saved = state.jobs.filter(function (j) { return statusOf(j) === 'saved'; });
+    var done = state.jobs.filter(function (j) { return statusOf(j) === 'applied'; });
+    var hidden = state.jobs.filter(function (j) { return statusOf(j) === 'hidden'; });
+    if (!saved.length && !done.length) ml.append(el('div', 'empty', 'Jobs you save or apply to will show up here.'));
+    if (saved.length) { ml.append(el('h2', 'sec', 'To Apply')); saved.forEach(function (j) { ml.append(card(j)); }); }
+    if (done.length) { ml.append(el('h2', 'sec', 'Applied')); done.forEach(function (j) { ml.append(card(j)); }); }
+    if (hidden.length) {
+      var b = el('button', 'act', (state.showHidden ? 'Hide ' : 'Show ') + hidden.length + ' hidden job' + (hidden.length > 1 ? 's' : ''));
+      b.style.color = 'var(--accent)'; b.style.padding = '12px 4px';
+      b.onclick = function () { state.showHidden = !state.showHidden; render(); };
+      ml.append(b);
+      if (state.showHidden) hidden.forEach(function (j) { ml.append(card(j)); });
+    }
+    if (state.loaded) $('updated').textContent = (state.updated ? 'Updated ' + state.updated + ' · ' : '') + visible.length + ' open job' + (visible.length === 1 ? '' : 's');
+  }
+
+  function showView(v) {
+    state.view = v;
+    try { localStorage.setItem('mdj-view', v); } catch (e) {}
+    document.querySelectorAll('.seg button').forEach(function (t) { t.setAttribute('aria-selected', String(t.dataset.view === v)); });
+    ['jobs', 'mine', 'where', 'social'].forEach(function (k) { $('view-' + k).hidden = k !== v; });
+    render(); window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('.seg button').forEach(function (t) { t.onclick = function () { showView(t.dataset.view); }; });
+  Object.keys(state.filters).forEach(function (k) {
+    var b = $('f-' + k);
+    b.onclick = function () { state.filters[k] = !state.filters[k]; b.setAttribute('aria-pressed', String(state.filters[k])); render(); };
+  });
+
+  function setStatus(j, st) {
+    state.local[j.id] = st;
+    try { localStorage.setItem('mdj-status', JSON.stringify(state.local)); } catch (e) {}
+    render();
+  }
+
+  function rowLink(title, detail, url) {
+    var u = safeUrl(url); var r = u ? link('row', null, u) : el('div', 'row');
+    var x = el('div', 'txt'); x.append(el('div', 't', title)); if (detail) x.append(el('div', 'd', detail));
+    r.append(x); if (u) r.append(el('span', 'chev', '›')); return r;
+  }
+  var CAT = { 'healthcare': 'Hospitals & Clinics', 'government': 'City & County', 'education': 'Schools & Colleges', 'social services': 'Social Services', 'professional office': 'Offices & Banks', 'other': 'Other' };
+  function buildWhere() {
+    var v = $('view-where');
+    v.append(el('div', 'group-title', 'Job Sites'));
+    var g = el('div', 'group');
+    (REF.jobBoards || []).forEach(function (b) { g.append(rowLink(b.name, b.tip, b.url)); });
+    v.append(g);
+    v.append(el('p', 'foot', 'Each link opens a search for desk jobs in the area.'));
+    var groups = {};
+    (REF.employers || []).slice().sort(function (a, b) { return a.name.localeCompare(b.name); })
+      .forEach(function (e) { (groups[e.category] = groups[e.category] || []).push(e); });
+    Object.keys(CAT).forEach(function (k) {
+      if (!groups[k]) return;
+      v.append(el('div', 'group-title', CAT[k]));
+      var gg = el('div', 'group');
+      groups[k].forEach(function (e) { gg.append(rowLink(e.name, e.town, e.careersUrl)); });
+      v.append(gg);
+    });
+    v.append(el('p', 'foot', 'Many of these post jobs only on their own website, so it pays to check a few each week.'));
+  }
+  function buildSocial() {
+    var v = $('view-social'); var P = REF.paths || {};
+    v.replaceChildren();
+    v.append(el('h2', 'sec', 'Start in Social Work'));
+    v.append(el('p', 'para', "You can start now with a high school diploma. These jobs put you inside agencies that help people while you work on your degree, and many lead to case work later."));
+    var later = (P.roles || []).filter(function (r) { return r.needsDegree; });
+    var now = (P.roles || []).filter(function (r) { return !r.needsDegree; });
+    var open = state.jobs.filter(function (j) { return j.socialWork && statusOf(j) !== 'hidden'; });
+    var used = {};
+    now.forEach(function (r, i) {
+      v.append(el('div', 'group-title', i === 0 ? 'Jobs You Can Get Now' : ''));
+      if (i > 0) v.lastChild.style.margin = '14px 0 0';
+      var g = el('div', 'group');
+      var head = el('div', 'row'); var x = el('div', 'txt');
+      x.append(el('div', 't', r.title), el('div', 'd', r.plainDescription), el('div', 'd', 'No degree needed'));
+      head.append(x); g.append(head);
+      var matches = open.filter(function (j) { return j.role === r.title; });
+      matches.forEach(function (j) {
+        used[j.id] = 1;
+        var jr = rowLink(j.title, [j.employer, j.town, j.driveMinutes != null ? Math.round(j.driveMinutes) + ' min' : '', shortPay(j)].filter(Boolean).join(' · '), j.url);
+        jr.querySelector('.t').classList.add('open');
+        g.append(jr);
+      });
+      var q = r.title.replace(/\s*\(.*?\)\s*/g, ' ').replace(/\s*\/\s*/g, ' or ').trim() + ' jobs near Yorkville, IL';
+      var more = rowLink(matches.length ? 'Search for more' : 'No openings listed right now. Search', null, 'https://www.google.com/search?ibp=htl;jobs&q=' + encodeURIComponent(q));
+      more.querySelector('.t').classList.add('more');
+      g.append(more);
+      v.append(g);
+    });
+    var extra = open.filter(function (j) { return !used[j.id]; });
+    if (extra.length) {
+      v.append(el('div', 'group-title', 'More Social Work Openings'));
+      var ge = el('div', 'group');
+      extra.forEach(function (j) {
+        var jr = rowLink(j.title, [j.employer, j.town, j.driveMinutes != null ? Math.round(j.driveMinutes) + ' min' : '', shortPay(j)].filter(Boolean).join(' · '), j.url);
+        jr.querySelector('.t').classList.add('open'); ge.append(jr);
+      });
+      v.append(ge);
+    }
+    if (later.length) {
+      v.append(el('div', 'group-title', 'After Your Degree'));
+      var gl = el('div', 'group');
+      later.forEach(function (r) { var row = el('div', 'row'); var x = el('div', 'txt'); x.append(el('div', 't', r.title), el('div', 'd', r.plainDescription)); row.append(x); gl.append(row); });
+      v.append(gl);
+      v.append(el('p', 'foot', 'These usually need a social work or related degree, so they are goals for later.'));
+    }
+    if ((P.agencies || []).length) {
+      v.append(el('div', 'group-title', 'Agencies Near You'));
+      var ga = el('div', 'group');
+      P.agencies.slice().sort(function (a, b) { return a.name.localeCompare(b.name); })
+        .forEach(function (e) { ga.append(rowLink(e.name, e.town, e.careersUrl)); });
+      v.append(ga);
+    }
+    if ((P.tips || []).length) {
+      v.append(el('div', 'group-title', 'Tips'));
+      var gt = el('div', 'group');
+      P.tips.forEach(function (t) { var r = el('div', 'row'); var x = el('div', 'txt'); x.append(el('div', 'd', t)); x.firstChild.style.fontSize = '15px'; x.firstChild.style.color = 'var(--label)'; r.append(x); gt.append(r); });
+      v.append(gt);
+    }
+  }
+  var root = document.documentElement, mq = window.matchMedia('(prefers-color-scheme: dark)');
+  function isDark() { var t = root.getAttribute('data-theme'); return t ? t === 'dark' : mq.matches; }
+  function syncTheme() {
+    var d = isDark(); root.setAttribute('data-dark', d ? '1' : '0');
+    $('theme').setAttribute('aria-label', d ? 'Switch to light mode' : 'Switch to dark mode');
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', d ? '#14110e' : '#f2f2f7'); m.removeAttribute('media'); });
+  }
+  $('theme').onclick = function () {
+    var next = isDark() ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('mdj-theme', next); } catch (e) {}
+    syncTheme();
+  };
+  if (mq.addEventListener) mq.addEventListener('change', syncTheme);
+  syncTheme();
+
+  buildWhere(); buildSocial(); showView(state.view);
+
+  fetch('jobs.json?v=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (d) { state.jobs = (d.jobs || []).filter(function (j) { return j && j.id; }); state.updated = d.updated || ''; state.loaded = true; render(); buildSocial(); })
+    .catch(function () { state.loaded = true; render(); $('updated').textContent = "Couldn't load jobs. Check your connection."; });
+})();
+</script>
+</body>
+</html>
