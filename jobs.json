@@ -1,6 +1,6 @@
 {
-  "updated": "Nov 29, 2026",
-  "note": "0 new today",
+  "updated": "Nov 30, 2026",
+  "note": "3 new today",
   "jobs": [
     {
       "id": "oswego-community-unit-school-d-administrative-assistant-attendance-o",
@@ -352,6 +352,81 @@
       ],
       "status": "new",
       "addedOn": "2026-11-27"
+    },
+    {
+      "id": "northwestern-medicine-patient-service-rep-orthopedics-sycamore",
+      "title": "Patient Service Representative - Orthopedics (Full Time, Days)",
+      "employer": "Northwestern Medicine (Regional Medical Group)",
+      "town": "Sycamore",
+      "driveMinutes": 38,
+      "pay": "$19.02 - $26.63/hr",
+      "payLow": 19.02,
+      "hours": "Day shift (1st), 40 hours/week",
+      "fullTime": true,
+      "socialWork": false,
+      "barista": false,
+      "url": "https://jobs.nm.org/job/sycamore/patient-service-representative-orthopedics-full-time-days/27763/103578259840",
+      "posted": "Nov 2026",
+      "why": "A day-shift front desk and check-in job in an orthopedics clinic. A high school diploma or GED and 0-2 years of customer service qualify, and pay starts above $19.",
+      "letterIdeas": [
+        "Mention friendly, calm customer service with people who may be anxious or having a hard day.",
+        "Highlight handling payments and balancing a cash drawer accurately.",
+        "Describe keeping a front desk organized and checking people in efficiently.",
+        "Share that you are comfortable with a steady full-time day schedule.",
+        "Mention training others and picking up new systems quickly."
+      ],
+      "status": "new",
+      "addedOn": "2026-11-30"
+    },
+    {
+      "id": "northwestern-medicine-patient-service-rep-cardiology-geneva",
+      "title": "Patient Service Rep Cardiology (Full Time, Days)",
+      "employer": "Northwestern Medicine (Regional Medical Group)",
+      "town": "Geneva",
+      "driveMinutes": 40,
+      "pay": "$19.02 - $26.63/hr",
+      "payLow": 19.02,
+      "hours": "Day shift (1st), 40 hours/week",
+      "fullTime": true,
+      "socialWork": false,
+      "barista": false,
+      "url": "https://jobs.nm.org/job/geneva/patient-service-rep-cardiology-full-time/27763/100169322432",
+      "posted": "Nov 2026",
+      "why": "Weekday day-shift registration and scheduling at a cardiology office. Only a high school diploma or GED plus 0-2 years of customer service is required.",
+      "letterIdeas": [
+        "Mention friendly, calm customer service with people who may be anxious or having a hard day.",
+        "Highlight handling payments and balancing a cash drawer accurately.",
+        "Describe keeping a front desk organized and checking people in efficiently.",
+        "Share that you are comfortable with a steady full-time day schedule.",
+        "Mention training others and picking up new systems quickly."
+      ],
+      "status": "new",
+      "addedOn": "2026-11-30"
+    },
+    {
+      "id": "northwestern-medicine-patient-services-rep-dermatology-float-geneva",
+      "title": "Patient Services Rep Dermatology (Full Time Float, Days)",
+      "employer": "Northwestern Medicine (Regional Medical Group)",
+      "town": "Geneva",
+      "driveMinutes": 40,
+      "pay": "$19.00 - $24.70/hr",
+      "payLow": 19.0,
+      "hours": "Day shift (1st), 40 hours/week",
+      "fullTime": true,
+      "socialWork": false,
+      "barista": false,
+      "url": "https://jobs.nm.org/job/geneva/patient-services-rep-dermatology-full-time-float/27763/103520985568",
+      "posted": "Nov 2026",
+      "why": "A full-time day-shift front desk role floating between nearby offices, which keeps the work varied. A high school diploma or GED and 0-2 years of customer service qualify.",
+      "letterIdeas": [
+        "Mention friendly, calm customer service with people who may be anxious or having a hard day.",
+        "Highlight handling payments and balancing a cash drawer accurately.",
+        "Describe keeping a front desk organized and checking people in efficiently.",
+        "Share that you are comfortable with a steady full-time day schedule.",
+        "Mention training others and picking up new systems quickly."
+      ],
+      "status": "new",
+      "addedOn": "2026-11-30"
     }
   ]
 }
