@@ -1,6 +1,6 @@
 {
-  "updated": "Dec 1, 2026",
-  "note": "0 new today",
+  "updated": "Dec 2, 2026",
+  "note": "1 new today",
   "jobs": [
     {
       "id": "oswego-community-unit-school-d-administrative-assistant-attendance-o",
@@ -427,6 +427,31 @@
       ],
       "status": "new",
       "addedOn": "2026-11-30"
+    },
+    {
+      "id": "northwestern-medicine-patient-services-rep-primary-care-sycamore",
+      "title": "Patient Services Rep Primary Care (Full Time, Days)",
+      "employer": "Northwestern Medicine (Regional Medical Group)",
+      "town": "Sycamore",
+      "driveMinutes": 38,
+      "pay": "$19.00 - $24.70/hr",
+      "payLow": 19.0,
+      "hours": "Day shift (1st), 40 hours/week",
+      "fullTime": true,
+      "socialWork": false,
+      "barista": false,
+      "url": "https://jobs.nm.org/job/sycamore/patient-services-rep-primary-care-full-time/27763/102901426224",
+      "posted": "Nov 30, 2026",
+      "why": "A day-shift front desk and check-in job at a primary care clinic. The required qualifications are a high school diploma or GED and 0-2 years of customer service, and pay starts at $19.",
+      "letterIdeas": [
+        "Mention friendly, calm customer service with people who may be anxious or not feeling well.",
+        "Highlight handling payments and balancing a cash drawer accurately.",
+        "Describe keeping a front desk organized and checking people in efficiently.",
+        "Share that you are comfortable with a steady full-time day schedule.",
+        "Mention training others and picking up new systems quickly."
+      ],
+      "status": "new",
+      "addedOn": "2026-12-02"
     }
   ]
 }
