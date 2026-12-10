@@ -1,6 +1,6 @@
 {
-  "updated": "Dec 9, 2026",
-  "note": "0 new today",
+  "updated": "Dec 10, 2026",
+  "note": "5 new today",
   "jobs": [
     {
       "id": "oswego-community-unit-school-d-administrative-assistant-attendance-o",
@@ -129,24 +129,6 @@
       "barista": false
     },
     {
-      "id": "indian-prairie-school-district-learning-and-leadership-secretary",
-      "title": "Learning and Leadership Secretary",
-      "employer": "Indian Prairie School District 204",
-      "town": "Aurora",
-      "driveMinutes": 42,
-      "pay": "$21.25-$23.30/hr",
-      "payLow": 21.25,
-      "hours": "Full-time 12-month; shift not listed (start 12/01/2026)",
-      "fullTime": true,
-      "socialWork": false,
-      "url": "https://www.applitrack.com/ip204/onlineapp/default.aspx?AppliTrackJobId=14373",
-      "posted": "2026-11-05",
-      "why": "A school district office job on a 12-month schedule paying $21+. School offices usually run early-morning hours.",
-      "status": "new",
-      "addedOn": "2026-11-27",
-      "barista": false
-    },
-    {
       "id": "fermilab-administrative-assistant-ii",
       "title": "Administrative Assistant II",
       "employer": "Fermilab",
@@ -178,24 +160,6 @@
       "url": "https://riverviewveterinary.com",
       "posted": "about 2026-11-22",
       "why": "A front desk job checking in pets and owners, 4 days a week, paying $19 to $22. Your customer-service background is exactly what vet clinics look for. The clinic has no online application, so call (815) 267-6138 or stop by to apply.",
-      "status": "new",
-      "addedOn": "2026-11-27",
-      "barista": false
-    },
-    {
-      "id": "northwestern-medicine-patient-services-rep-float-full-time-sycamore",
-      "title": "Patient Services Rep Float (Full Time, Days)",
-      "employer": "Northwestern Medicine (Regional Medical Group)",
-      "town": "Sycamore",
-      "driveMinutes": 38,
-      "pay": "$19.00 - $24.70/hr",
-      "payLow": 19.0,
-      "hours": "Full-time, 40 hrs/wk, day shift (1st); float between nearby medical offices",
-      "fullTime": true,
-      "socialWork": false,
-      "url": "https://jobs.nm.org/job/sycamore/patient-services-rep-float-full-time/27763/103868229184",
-      "posted": "Recently (open Nov 27, 2026)",
-      "why": "It only asks for a high school diploma and 0-2 years of customer service, and collecting co-pays plus the daily reconciliation report is a lot like balancing a till. Day hours, $19+ to start, and up to $10,000 a year in tuition help.",
       "status": "new",
       "addedOn": "2026-11-27",
       "barista": false
@@ -233,24 +197,6 @@
       "url": "https://apply.starbucks.com/careers/job/481081792888",
       "posted": "2026-11-08",
       "why": "Shift supervisors train baristas, balance tills and run openings and closings. This store is a short drive up Route 47, and the pay is well above your minimum.",
-      "status": "new",
-      "addedOn": "2026-11-27"
-    },
-    {
-      "id": "starbucks-shift-supervisor-store-83045-us34-orchard",
-      "title": "Shift Supervisor - Store #83045, US34 & Orchard",
-      "employer": "Starbucks",
-      "town": "Oswego",
-      "driveMinutes": 25,
-      "pay": "$20.00 - $22.70/hr (plus tips)",
-      "payLow": 20,
-      "hours": "Flexible schedule including early mornings, evenings, weekends and holidays",
-      "fullTime": false,
-      "socialWork": false,
-      "barista": true,
-      "url": "https://apply.starbucks.com/careers/job/481080797505",
-      "posted": "2026-09-09",
-      "why": "It's a close Starbucks store, straight down Route 34. Supervisor experience lines right up with this role, but the posting closes December 8, so apply soon.",
       "status": "new",
       "addedOn": "2026-11-27"
     },
@@ -352,31 +298,6 @@
       ],
       "status": "new",
       "addedOn": "2026-11-27"
-    },
-    {
-      "id": "northwestern-medicine-patient-service-rep-orthopedics-sycamore",
-      "title": "Patient Service Representative - Orthopedics (Full Time, Days)",
-      "employer": "Northwestern Medicine (Regional Medical Group)",
-      "town": "Sycamore",
-      "driveMinutes": 38,
-      "pay": "$19.02 - $26.63/hr",
-      "payLow": 19.02,
-      "hours": "Day shift (1st), 40 hours/week",
-      "fullTime": true,
-      "socialWork": false,
-      "barista": false,
-      "url": "https://jobs.nm.org/job/sycamore/patient-service-representative-orthopedics-full-time-days/27763/103578259840",
-      "posted": "Nov 2026",
-      "why": "A day-shift front desk and check-in job in an orthopedics clinic. A high school diploma or GED and 0-2 years of customer service qualify, and pay starts above $19.",
-      "letterIdeas": [
-        "Mention friendly, calm customer service with people who may be anxious or having a hard day.",
-        "Highlight handling payments and balancing a cash drawer accurately.",
-        "Describe keeping a front desk organized and checking people in efficiently.",
-        "Share that you are comfortable with a steady full-time day schedule.",
-        "Mention training others and picking up new systems quickly."
-      ],
-      "status": "new",
-      "addedOn": "2026-11-30"
     },
     {
       "id": "northwestern-medicine-patient-service-rep-cardiology-geneva",
@@ -527,6 +448,131 @@
       ],
       "status": "new",
       "addedOn": "2026-12-07"
+    },
+    {
+      "id": "starbucks-shift-supervisor-store-10826-rte-38-annie-glidden-dekalb",
+      "title": "Shift Supervisor - Store #10826, DeKalb",
+      "employer": "Starbucks",
+      "town": "DeKalb",
+      "driveMinutes": 28,
+      "pay": "$20.00 - 22.70/hr (plus tips)",
+      "payLow": 20,
+      "hours": "Flexible schedule including early mornings, evenings, weekends and holidays",
+      "fullTime": false,
+      "socialWork": false,
+      "barista": true,
+      "url": "https://apply.starbucks.com/careers/job/481082153043",
+      "posted": "2026-11-29",
+      "why": "A shift supervisor role at a Starbucks in DeKalb paying $20.00 or more, using shift-running, training and cash-handling skills. Open shifts are flexible, so ask about morning availability.",
+      "letterIdeas": [
+        "Mention running a shift, assigning tasks and keeping the line moving.",
+        "Highlight training new team members and giving friendly feedback.",
+        "Describe balancing a till and handling opening and closing routines accurately.",
+        "Share that you stay calm and welcoming with busy morning customers.",
+        "Say you are available for early opening shifts."
+      ],
+      "status": "new",
+      "addedOn": "2026-12-10"
+    },
+    {
+      "id": "starbucks-shift-supervisor-store-10825-kirk-butterfield-aurora",
+      "title": "Shift Supervisor - Store #10825, Aurora",
+      "employer": "Starbucks",
+      "town": "Aurora",
+      "driveMinutes": 30,
+      "pay": "$20.00 - 22.70/hr (plus tips)",
+      "payLow": 20,
+      "hours": "Flexible schedule including early mornings, evenings, weekends and holidays",
+      "fullTime": false,
+      "socialWork": false,
+      "barista": true,
+      "url": "https://apply.starbucks.com/careers/job/481082185247",
+      "posted": "2026-11-30",
+      "why": "A shift supervisor role at a Starbucks in Aurora paying $20.00 or more, using shift-running, training and cash-handling skills. Open shifts are flexible, so ask about morning availability.",
+      "letterIdeas": [
+        "Mention running a shift, assigning tasks and keeping the line moving.",
+        "Highlight training new team members and giving friendly feedback.",
+        "Describe balancing a till and handling opening and closing routines accurately.",
+        "Share that you stay calm and welcoming with busy morning customers.",
+        "Say you are available for early opening shifts."
+      ],
+      "status": "new",
+      "addedOn": "2026-12-10"
+    },
+    {
+      "id": "starbucks-shift-supervisor-store-08833-127th-route-59-plainfield",
+      "title": "Shift Supervisor - Store #08833, Plainfield",
+      "employer": "Starbucks",
+      "town": "Plainfield",
+      "driveMinutes": 28,
+      "pay": "$20.00 - 22.70/hr (plus tips)",
+      "payLow": 20,
+      "hours": "Flexible schedule including early mornings, evenings, weekends and holidays",
+      "fullTime": false,
+      "socialWork": false,
+      "barista": true,
+      "url": "https://apply.starbucks.com/careers/job/481082092943",
+      "posted": "2026-11-24",
+      "why": "A shift supervisor role at a Starbucks in Plainfield paying $20.00 or more, using shift-running, training and cash-handling skills. Open shifts are flexible, so ask about morning availability.",
+      "letterIdeas": [
+        "Mention running a shift, assigning tasks and keeping the line moving.",
+        "Highlight training new team members and giving friendly feedback.",
+        "Describe balancing a till and handling opening and closing routines accurately.",
+        "Share that you stay calm and welcoming with busy morning customers.",
+        "Say you are available for early opening shifts."
+      ],
+      "status": "new",
+      "addedOn": "2026-12-10"
+    },
+    {
+      "id": "starbucks-shift-supervisor-store-61256-columbus-st-i80-ottawa",
+      "title": "Shift Supervisor - Store #61256, Ottawa",
+      "employer": "Starbucks",
+      "town": "Ottawa",
+      "driveMinutes": 33,
+      "pay": "$19.37 - 21.99/hr (plus tips)",
+      "payLow": 19.37,
+      "hours": "Flexible schedule including early mornings, evenings, weekends and holidays",
+      "fullTime": false,
+      "socialWork": false,
+      "barista": true,
+      "url": "https://apply.starbucks.com/careers/job/481082328952",
+      "posted": "2026-12-08",
+      "why": "A shift supervisor role at a Starbucks in Ottawa paying $19.37 or more, using shift-running, training and cash-handling skills. Open shifts are flexible, so ask about morning availability.",
+      "letterIdeas": [
+        "Mention running a shift, assigning tasks and keeping the line moving.",
+        "Highlight training new team members and giving friendly feedback.",
+        "Describe balancing a till and handling opening and closing routines accurately.",
+        "Share that you stay calm and welcoming with busy morning customers.",
+        "Say you are available for early opening shifts."
+      ],
+      "status": "new",
+      "addedOn": "2026-12-10"
+    },
+    {
+      "id": "northwestern-medicine-patient-services-rep-primary-care-part-time-dekalb",
+      "title": "Patient Services Rep Primary Care (Part-Time, Days)",
+      "employer": "Northwestern Medicine (Regional Medical Group)",
+      "town": "DeKalb",
+      "driveMinutes": 30,
+      "pay": "$19.00 - $24.70/hr",
+      "payLow": 19.0,
+      "hours": "Day shift (1st), 24 hours/week",
+      "fullTime": false,
+      "socialWork": false,
+      "barista": false,
+      "url": "https://jobs.nm.org/job/dekalb/patient-services-rep-primary-care-part-time/27763/102344326832",
+      "posted": "Dec 2026",
+      "why": "A part-time day-shift front desk job in a primary care office, covering greeting, registration, copays and scheduling. A high school diploma or GED and 0-2 years of customer service qualify; the posting also mentions physician office experience, so read it closely.",
+      "letterIdeas": [
+        "Mention friendly, calm customer service with people who may be anxious or having a hard day.",
+        "Highlight collecting payments and balancing a cash drawer accurately.",
+        "Describe keeping a front desk organized and answering phones while greeting visitors.",
+        "Share that you pick up new systems quickly and keep information confidential.",
+        "Mention being available for a steady day schedule."
+      ],
+      "status": "new",
+      "addedOn": "2026-12-10"
     }
   ]
 }
