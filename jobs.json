@@ -1,6 +1,6 @@
 {
-  "updated": "Dec 12, 2026",
-  "note": "0 new today",
+  "updated": "Dec 13, 2026",
+  "note": "3 new today",
   "jobs": [
     {
       "id": "oswego-community-unit-school-d-administrative-assistant-attendance-o",
@@ -573,6 +573,81 @@
       ],
       "status": "new",
       "addedOn": "2026-12-10"
+    },
+    {
+      "id": "northwestern-medicine-patient-services-rep-dermatology-naperville",
+      "title": "Patient Services Rep Dermatology (Full Time, Days)",
+      "employer": "Northwestern Medicine (Regional Medical Group)",
+      "town": "Naperville",
+      "driveMinutes": 35,
+      "pay": "$19.00 - $24.70/hr",
+      "payLow": 19.0,
+      "hours": "Day shift (1st), 40 hours/week",
+      "fullTime": true,
+      "socialWork": false,
+      "barista": false,
+      "url": "https://jobs.nm.org/job/naperville/patient-services-rep-dermatology-full-time/27763/104478526816",
+      "posted": "Dec 2026",
+      "why": "A full-time day-shift front desk job in a dermatology office with strong pay and benefits. A high school diploma or GED and 0-2 years of customer service are required; physician office experience is listed as preferred.",
+      "letterIdeas": [
+        "Mention friendly, calm customer service with people who may be nervous about an appointment.",
+        "Highlight handling payments and balancing a till accurately.",
+        "Describe keeping a busy front desk organized while answering phones.",
+        "Share that you learn new systems quickly and keep information confidential.",
+        "Mention being available for a steady weekday day schedule."
+      ],
+      "status": "new",
+      "addedOn": "2026-12-13"
+    },
+    {
+      "id": "northwestern-medicine-patient-services-rep-proton-center-warrenville",
+      "title": "Patient Services Rep Proton Center (Full Time, Days)",
+      "employer": "Northwestern Medicine (Proton Center)",
+      "town": "Warrenville",
+      "driveMinutes": 40,
+      "pay": "$19.42 - $24.27/hr",
+      "payLow": 19.42,
+      "hours": "Day shift, 40 hours/week",
+      "fullTime": true,
+      "socialWork": false,
+      "barista": false,
+      "url": "https://jobs.nm.org/job/warrenville/patient-services-rep-proton-center-full-time/27763/104178201600",
+      "posted": "Dec 2026",
+      "why": "A full-time day-shift patient registration and front desk job at a cancer treatment center. Only a high school diploma or equivalent is required; healthcare and customer service experience are preferred, not required.",
+      "letterIdeas": [
+        "Mention a warm, patient manner with people who are going through a stressful time.",
+        "Highlight accurate cash handling and attention to detail with patient information.",
+        "Describe greeting guests, answering phones and keeping a front desk running smoothly.",
+        "Share that you stay calm and organized during busy periods.",
+        "Mention being reliable for a steady weekday day schedule."
+      ],
+      "status": "new",
+      "addedOn": "2026-12-13"
+    },
+    {
+      "id": "state-of-illinois-dept-of-c-office-associate-health-care-sheridan",
+      "title": "Office Associate - Health Care (Sheridan Correctional Center)",
+      "employer": "State of Illinois - Dept. of Corrections",
+      "town": "Sheridan",
+      "driveMinutes": 20,
+      "pay": "$4,307/month (about $24.89/hr)",
+      "payLow": 24.89,
+      "hours": "Mon-Fri 8am-4pm, full time",
+      "fullTime": true,
+      "socialWork": false,
+      "barista": false,
+      "url": "https://illinois.jobs2web.com/job/Sheridan-DOC-Sheridan-CC-Office-Associate-Health-Care-IL-60551/1456552800/",
+      "posted": "Dec 2026",
+      "why": "A weekday daytime state office job close to home, with state benefits and pay near $25/hr. It asks for high school completion plus two years of office experience and 45 wpm typing, so read the requirements closely before applying; the posting closes Dec 23.",
+      "letterIdeas": [
+        "Mention accurate record keeping and handling paperwork and cash with care.",
+        "Highlight typing speed and comfort with computers and basic office software.",
+        "Describe training new team members and keeping a workplace organized.",
+        "Share that you stay calm, follow procedures and keep information confidential.",
+        "Mention being dependable for a steady Monday-Friday day schedule."
+      ],
+      "status": "new",
+      "addedOn": "2026-12-13"
     }
   ]
 }
