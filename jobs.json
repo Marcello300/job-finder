@@ -1,6 +1,6 @@
 {
-  "updated": "Dec 13, 2026",
-  "note": "3 new today",
+  "updated": "Dec 14, 2026",
+  "note": "2 new today",
   "jobs": [
     {
       "id": "oswego-community-unit-school-d-administrative-assistant-attendance-o",
@@ -648,6 +648,56 @@
       ],
       "status": "new",
       "addedOn": "2026-12-13"
+    },
+    {
+      "id": "northwestern-medicine-patient-service-rep-oncology-warrenville",
+      "title": "Patient Service Rep Oncology (Full Time, Days)",
+      "employer": "Northwestern Medicine (Regional Medical Group)",
+      "town": "Warrenville",
+      "driveMinutes": 40,
+      "pay": "$19.02 - $26.63/hr",
+      "payLow": 19.02,
+      "hours": "Day shift, 40 hours/week",
+      "fullTime": true,
+      "socialWork": false,
+      "barista": false,
+      "url": "https://jobs.nm.org/job/warrenville/patient-service-rep-oncology-full-time/27763/104478526576",
+      "posted": "Dec 2026",
+      "why": "A full-time day-shift front desk job in an oncology clinic with strong starting pay and benefits. A high school diploma or GED and 0-2 years of customer service are required.",
+      "letterIdeas": [
+        "Mention friendly, calm customer service with patients who may be nervous or unwell.",
+        "Highlight handling payments and balancing a till accurately.",
+        "Describe keeping a busy front desk organized while answering phones.",
+        "Share that you learn new systems quickly and keep information confidential.",
+        "Mention being available for a steady weekday day schedule."
+      ],
+      "status": "new",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "northwestern-medicine-patient-services-rep-family-medicine-naperville-pt",
+      "title": "Patient Services Rep Family Medicine (Part-Time, Days)",
+      "employer": "Northwestern Medicine (Regional Medical Group)",
+      "town": "Naperville",
+      "driveMinutes": 35,
+      "pay": "$19.00 - $24.70/hr",
+      "payLow": 19.0,
+      "hours": "Day shift, 20 hours/week",
+      "fullTime": false,
+      "socialWork": false,
+      "barista": false,
+      "url": "https://jobs.nm.org/job/naperville/patient-services-rep-family-medicine-part-time-days/27763/104178201968",
+      "posted": "Dec 2026",
+      "why": "A part-time day-shift front desk job in a family medicine office, 20 hours a week. A high school diploma or GED and 0-2 years of customer service are required; physician office experience is preferred.",
+      "letterIdeas": [
+        "Mention friendly, calm customer service with patients who may be nervous or unwell.",
+        "Highlight handling payments and balancing a till accurately.",
+        "Describe keeping a busy front desk organized while answering phones.",
+        "Share that you learn new systems quickly and keep information confidential.",
+        "Mention being available for a steady weekday day schedule."
+      ],
+      "status": "new",
+      "addedOn": "2026-12-14"
     }
   ]
 }
