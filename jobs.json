@@ -1,6 +1,6 @@
 {
-  "updated": "Dec 14, 2026",
-  "note": "2 new today",
+  "updated": "Dec 15, 2026",
+  "note": "1 new today",
   "jobs": [
     {
       "id": "oswego-community-unit-school-d-administrative-assistant-attendance-o",
@@ -698,6 +698,31 @@
       ],
       "status": "new",
       "addedOn": "2026-12-14"
+    },
+    {
+      "id": "northwestern-medicine-patient-service-rep-orthopedics-geneva-pt",
+      "title": "Patient Service Representative - Orthopedics (Part-Time, Days, 24 hrs/wk)",
+      "employer": "Northwestern Medicine (Regional Medical Group)",
+      "town": "Geneva",
+      "driveMinutes": 40,
+      "pay": "$19.02 - $26.63/hr",
+      "payLow": 19.02,
+      "hours": "Day shift, 24 hours/week",
+      "fullTime": false,
+      "socialWork": false,
+      "barista": false,
+      "url": "https://jobs.nm.org/job/geneva/patient-service-representative-orthopedics-part-time-days-24-hrs-a-wk/27763/104617984288",
+      "posted": "Dec 2026",
+      "why": "A part-time day-shift front desk job in an orthopedics office, 24 hours a week. A high school diploma or GED and 0-2 years of customer service experience are the stated minimums.",
+      "letterIdeas": [
+        "Mention friendly, calm customer service with patients who may be in pain or anxious.",
+        "Highlight handling payments and balancing a till accurately.",
+        "Describe keeping a busy front desk organized while answering phones and checking people in.",
+        "Share that you learn new systems quickly and keep information confidential.",
+        "Mention being available for a steady weekday day schedule."
+      ],
+      "status": "new",
+      "addedOn": "2026-12-15"
     }
   ]
 }
