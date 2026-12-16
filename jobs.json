@@ -1,5 +1,5 @@
 {
-  "updated": "Dec 15, 2026",
+  "updated": "Dec 16, 2026",
   "note": "1 new today",
   "jobs": [
     {
@@ -723,6 +723,31 @@
       ],
       "status": "new",
       "addedOn": "2026-12-15"
+    },
+    {
+      "id": "northwestern-medicine-patient-service-rep-gastroenterology-winfield",
+      "title": "Patient Service Representative - Gastroenterology (Full-Time, Days)",
+      "employer": "Northwestern Medicine (Regional Medical Group)",
+      "town": "Winfield",
+      "driveMinutes": 45,
+      "pay": "$19.02 - $26.63/hr",
+      "payLow": 19.02,
+      "hours": "Mon-Fri, about 8:00am-4:30pm (Fridays 8:30am-5:00pm), 40 hrs/week",
+      "fullTime": true,
+      "socialWork": false,
+      "barista": false,
+      "url": "https://jobs.nm.org/job/winfield/patient-service-rep-gastroenterology-full-time/27763/102901425392",
+      "posted": "Dec 2026",
+      "why": "A full-time weekday day-shift front desk job in a specialty clinic. A high school diploma or GED and 0-2 years of customer service experience are the stated minimums; a degree and healthcare experience are only preferred.",
+      "letterIdeas": [
+        "Mention friendly, calm customer service with patients who may be nervous or uncomfortable.",
+        "Highlight handling payments and balancing a till accurately.",
+        "Describe keeping a busy front desk organized while answering phones and checking people in.",
+        "Share that you learn new systems quickly and keep patient information confidential.",
+        "Mention being available for a steady Monday-Friday day schedule."
+      ],
+      "status": "new",
+      "addedOn": "2026-12-16"
     }
   ]
 }
