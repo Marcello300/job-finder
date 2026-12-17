@@ -1,5 +1,5 @@
 {
-  "updated": "Dec 16, 2026",
+  "updated": "Dec 17, 2026",
   "note": "1 new today",
   "jobs": [
     {
@@ -748,6 +748,31 @@
       ],
       "status": "new",
       "addedOn": "2026-12-16"
+    },
+    {
+      "id": "northwestern-medicine-patient-services-rep-bone-health-naperville",
+      "title": "Patient Services Rep Bone Health (Full Time, Days)",
+      "employer": "Northwestern Medicine (Regional Medical Group)",
+      "town": "Naperville",
+      "driveMinutes": 35,
+      "pay": "$19.00 - $24.70/hr",
+      "payLow": 19.0,
+      "hours": "Day shift (1st), 40 hours/week",
+      "fullTime": true,
+      "socialWork": false,
+      "barista": false,
+      "url": "https://jobs.nm.org/job/naperville/patient-services-rep-bone-health-full-time/27763/104685781504",
+      "posted": "Dec 2026",
+      "why": "A full-time day-shift front desk job in a bone health clinic with strong pay and benefits. A high school diploma or GED and 0-2 years of customer service are required, so it is a good fit for someone with solid customer service experience.",
+      "letterIdeas": [
+        "Mention friendly, patient customer service with people who may be anxious about a visit.",
+        "Highlight handling payments and balancing a till accurately.",
+        "Describe keeping a busy front desk organized while answering phones and checking people in.",
+        "Share that you learn new systems quickly and keep personal information confidential.",
+        "Mention being available for a steady weekday day schedule."
+      ],
+      "status": "new",
+      "addedOn": "2026-12-17"
     }
   ]
 }
