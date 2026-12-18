@@ -1,6 +1,6 @@
 {
-  "updated": "Dec 17, 2026",
-  "note": "1 new today",
+  "updated": "Dec 18, 2026",
+  "note": "3 new today",
   "jobs": [
     {
       "id": "oswego-community-unit-school-d-administrative-assistant-attendance-o",
@@ -773,6 +773,81 @@
       ],
       "status": "new",
       "addedOn": "2026-12-17"
+    },
+    {
+      "id": "northwestern-medicine-patient-services-rep-pulmonary-winfield",
+      "title": "Patient Services Rep - Pulmonary (Full-Time, Days)",
+      "employer": "Northwestern Medicine (Regional Medical Group)",
+      "town": "Winfield",
+      "driveMinutes": 45,
+      "pay": "$19.00 - $24.70/hr",
+      "payLow": 19.0,
+      "hours": "Day shift, 40 hrs/week",
+      "fullTime": true,
+      "socialWork": false,
+      "barista": false,
+      "url": "https://jobs.nm.org/job/winfield/patient-services-rep-pulmonary-full-time/27763/103868224672",
+      "posted": "Dec 2026",
+      "why": "A weekday day-shift front desk job in a specialty clinic. A high school diploma or GED and 0-2 years of customer service experience are the stated minimums; a degree and physician-office experience are only preferred.",
+      "letterIdeas": [
+        "Mention friendly, calm customer service with patients who may be nervous or anxious.",
+        "Highlight handling payments and balancing a till accurately.",
+        "Describe keeping a busy front desk organized while answering phones and checking people in.",
+        "Share that you learn new systems quickly and keep patient information confidential.",
+        "Mention being available for a steady weekday day schedule."
+      ],
+      "status": "new",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "northwestern-medicine-patient-service-rep-audiology-ent-winfield",
+      "title": "Patient Service Rep - Audiology/ENT (Full-Time, Days)",
+      "employer": "Northwestern Medicine (Regional Medical Group)",
+      "town": "Winfield",
+      "driveMinutes": 45,
+      "pay": "$19.00 - $24.70/hr",
+      "payLow": 19.0,
+      "hours": "Day shift, 40 hrs/week",
+      "fullTime": true,
+      "socialWork": false,
+      "barista": false,
+      "url": "https://jobs.nm.org/job/winfield/patient-service-rep-audiology-ent-full-time/27763/101572969184",
+      "posted": "Dec 2026",
+      "why": "A weekday day-shift front desk job in a specialty clinic. A high school diploma or GED and 0-2 years of customer service experience are the stated minimums; a degree and physician-office experience are only preferred.",
+      "letterIdeas": [
+        "Mention friendly, calm customer service with patients who may be nervous or anxious.",
+        "Highlight handling payments and balancing a till accurately.",
+        "Describe keeping a busy front desk organized while answering phones and checking people in.",
+        "Share that you learn new systems quickly and keep patient information confidential.",
+        "Mention being available for a steady weekday day schedule."
+      ],
+      "status": "new",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "northwestern-medicine-patient-services-rep-obgyn-geneva-pt",
+      "title": "Patient Services Rep - OB/GYN (Part-Time, Days, 20 hrs/wk)",
+      "employer": "Northwestern Medicine (Regional Medical Group)",
+      "town": "Geneva",
+      "driveMinutes": 40,
+      "pay": "$19.00 - $24.70/hr",
+      "payLow": 19.0,
+      "hours": "Day shift, 20 hours/week",
+      "fullTime": false,
+      "socialWork": false,
+      "barista": false,
+      "url": "https://jobs.nm.org/job/geneva/patient-services-rep-obgyn-part-time/27763/104727176384",
+      "posted": "Dec 2026",
+      "why": "A weekday day-shift front desk job in a specialty clinic. A high school diploma or GED and 0-2 years of customer service experience are the stated minimums; a degree and physician-office experience are only preferred.",
+      "letterIdeas": [
+        "Mention friendly, calm customer service with patients who may be nervous or anxious.",
+        "Highlight handling payments and balancing a till accurately.",
+        "Describe keeping a busy front desk organized while answering phones and checking people in.",
+        "Share that you learn new systems quickly and keep patient information confidential.",
+        "Mention being available for a steady weekday day schedule."
+      ],
+      "status": "new",
+      "addedOn": "2026-12-18"
     }
   ]
 }
