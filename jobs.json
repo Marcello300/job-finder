@@ -1,25 +1,7 @@
 {
-  "updated": "Dec 19, 2026",
+  "updated": "Dec 20, 2026",
   "note": "0 new today",
   "jobs": [
-    {
-      "id": "oswego-community-unit-school-d-administrative-assistant-attendance-o",
-      "title": "Administrative Assistant - Attendance (Oswego High School)",
-      "employer": "Oswego Community Unit School District 308",
-      "town": "Oswego",
-      "driveMinutes": 27,
-      "pay": "$19.75/hr",
-      "payLow": 19.75,
-      "hours": "6:30am-3:00pm, 203 days/yr",
-      "fullTime": true,
-      "socialWork": false,
-      "url": "https://www.applitrack.com/d308/onlineapp/default.aspx?AppliTrackJobId=17265",
-      "posted": "2026-11-12",
-      "why": "The 6:30 to 3:00 school schedule is the closest match to the 7 to 3 hours you want, and the job rewards being organized and reliable.",
-      "status": "new",
-      "addedOn": "2026-11-27",
-      "barista": false
-    },
     {
       "id": "state-of-illinois-dept-of-c-child-protection-assistant-social-servi",
       "title": "Child Protection Assistant (Social Service Aide I)",
