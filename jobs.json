@@ -1,6 +1,6 @@
 {
-  "updated": "Dec 24, 2026",
-  "note": "0 new today",
+  "updated": "Dec 25, 2026",
+  "note": "1 new today",
   "jobs": [
     {
       "id": "state-of-illinois-dept-of-c-child-protection-assistant-social-servi",
@@ -755,6 +755,31 @@
       ],
       "status": "new",
       "addedOn": "2026-12-18"
+    },
+    {
+      "id": "state-of-illinois-dept-of-j-office-associate-iyc-warrenville",
+      "title": "Office Associate",
+      "employer": "State of Illinois - Dept. of Juvenile Justice",
+      "town": "Warrenville",
+      "driveMinutes": 42,
+      "pay": "$4,401-$5,764/month (about $25.44-$33.32/hr)",
+      "payLow": 25.44,
+      "hours": "Mon-Fri 8:00am-4:00pm, in office",
+      "fullTime": true,
+      "socialWork": false,
+      "barista": false,
+      "url": "https://illinois.jobs2web.com/job/Warrenville-OFFICE-ASSOCIATE-IL-60563/1461215200/",
+      "posted": "Dec 24, 2026",
+      "why": "A steady day-shift state office job with pay well above the minimum and state benefits. The posting asks for high school completion plus two years of office experience and 45 wpm keyboarding, so check you meet that before applying. It closes Jan 11, 2027.",
+      "letterIdeas": [
+        "Mention keeping records, files and paperwork accurate and organized.",
+        "Highlight friendly, professional customer service with the public and co-workers.",
+        "Point to handling cash and balancing a till carefully as proof of attention to detail.",
+        "Say you are reliable with a Monday-Friday day schedule and opening shifts.",
+        "Note your typing speed and comfort with computers if you meet the 45 wpm requirement."
+      ],
+      "status": "new",
+      "addedOn": "2026-12-25"
     }
   ]
 }
