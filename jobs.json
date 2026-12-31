@@ -1,6 +1,6 @@
 {
-  "updated": "Dec 30, 2026",
-  "note": "0 new today",
+  "updated": "Dec 31, 2026",
+  "note": "1 new today",
   "jobs": [
     {
       "id": "lasalle-county-tax-process-clerk-treasurer-s-office",
@@ -644,6 +644,31 @@
       ],
       "status": "new",
       "addedOn": "2026-12-25"
+    },
+    {
+      "id": "northwestern-medicine-patient-services-rep-internal-medicine-st-charles-pt",
+      "title": "Patient Services Rep - Internal Medicine (Part-Time, Days, 32 hrs/wk)",
+      "employer": "Northwestern Medicine (Regional Medical Group)",
+      "town": "Saint Charles",
+      "driveMinutes": 42,
+      "pay": "$19.00 - $24.70/hr",
+      "payLow": 19.0,
+      "hours": "Day shift, 32 hours/week",
+      "fullTime": false,
+      "socialWork": false,
+      "barista": false,
+      "url": "https://jobs.nm.org/job/saint-charles/patient-services-rep-internal-medicine-part-time-days/27763/104478526064",
+      "posted": "Dec 2026",
+      "why": "A day-shift front desk job in an internal medicine office with a steady four-day week. A high school diploma or GED and 0-2 years of customer service experience are the stated minimums; a bachelor's degree is only preferred.",
+      "letterIdeas": [
+        "Mention greeting people warmly and making a great first impression at a busy front desk.",
+        "Highlight collecting payments and reconciling the day's totals accurately, like balancing a till.",
+        "Describe answering phones, scheduling, and keeping information organized and confidential.",
+        "Share that you learn new software quickly and train others on routines.",
+        "Mention being reliable for a steady weekday day schedule, including opening procedures."
+      ],
+      "status": "new",
+      "addedOn": "2026-12-31"
     }
   ]
 }
